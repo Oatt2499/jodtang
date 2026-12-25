@@ -47,6 +47,8 @@
 const SB_URL='https://jfrlyzkpstgopwfefico.supabase.co';
 const SB_KEY='sb_publishable_squOtlv1YeNVIdOLrITWqQ_JJoS9Ytb';
 let sb=null,authMode='login',currentUser=null;
+const $=id=>document.getElementById(id);
+
 const authStatus=(s)=>$('authStatus').textContent=s;
 function showAuth(){ $('language').classList.add('hidden');$('app').classList.add('hidden');$('auth').classList.remove('hidden');$('authReset').classList.toggle('hidden',!currentUser); }
 function syntheticEmail(v){return v.trim().toLowerCase().replace(/[^a-z0-9._-]/g,'')+'@id.jodtang.invalid'}
@@ -93,7 +95,7 @@ zh:{welcome:'欢迎使用 JodTang',choose:'请选择语言',go:'继续',greet:'�
 ja:{welcome:'JodTangへようこそ',choose:'言語を選択してください',go:'続ける',greet:'個人の家計記録',title:'家計の概要',note:'記録はアカウントに保存され、ログイン後に確認できます',home:'概要',record:'記録',reports:'レポート',bal:'差引残高',inc:'収入',exp:'支出',recent:'最近の記録',empty:'記録はありません',quick:'記録を開始',quickText:'収入または支出を追加',add:'＋ 記録を追加',form:'記録を追加',type:'種類',expense:'支出',income:'収入',amount:'金額',cat:'カテゴリ',date:'日付',detail:'詳細（任意）',save:'保存',all:'すべての記録',report:'レポート',month:'月を選択',rinc:'収入合計',rexp:'支出合計',net:'差引残高',break:'カテゴリ別',language:'言語を変更',saved:'保存しました',bad:'正しい金額を入力してください',del:'削除',confirm:'この記録を削除しますか？',currency:'฿'},
 ko:{welcome:'JodTang에 오신 것을 환영합니다',choose:'언어를 선택하세요',go:'계속',greet:'개인 재정 기록',title:'재정 개요',note:'기록은 계정에 저장되며 로그인 후 확인할 수 있습니다',home:'개요',record:'내역',reports:'보고서',bal:'순 잔액',inc:'수입',exp:'지출',recent:'최근 기록',empty:'기록이 없습니다',quick:'기록 시작',quickText:'수입 또는 지출 추가',add:'＋ 내역 추가',form:'내역 추가',type:'유형',expense:'지출',income:'수입',amount:'금액',cat:'분류',date:'날짜',detail:'상세 내용 (선택)',save:'저장',all:'전체 내역',report:'보고서',month:'월 선택',rinc:'총수입',rexp:'총지출',net:'순 잔액',break:'분류별 요약',language:'언어 변경',saved:'저장됨',bad:'올바른 금액을 입력하세요',del:'삭제',confirm:'이 기록을 삭제할까요?',currency:'฿'}
 };
-const $=id=>document.getElementById(id);let lang=localStorage.getItem('jt_lang')||'th',records=[];try{records=JSON.parse(localStorage.getItem('jt_records')||'[]');if(!Array.isArray(records))records=[]}catch(e){records=[]}
+let lang=localStorage.getItem('jt_lang')||'th',records=[];try{records=JSON.parse(localStorage.getItem('jt_records')||'[]');if(!Array.isArray(records))records=[]}catch(e){records=[]}
 function tr(k){return T[lang][k]||T.th[k]||k}function money(n){return new Intl.NumberFormat(lang==='th'?'th-TH':lang==='zh'?'zh-CN':lang==='ja'?'ja-JP':lang==='ko'?'ko-KR':'en-US',{style:'currency',currency:'THB'}).format(n)}
 async function persist(){render()}
 function chooseLang(){ $('language').classList.remove('hidden');$('auth').classList.add('hidden');$('app').classList.add('hidden');$('langs').innerHTML='';L.forEach(([c,f,n])=>{let b=document.createElement('button');b.type='button';b.textContent=f+' '+n;b.style.outline=c===lang?'2px solid #16794f':'';b.onclick=()=>{lang=c;localStorage.setItem('jt_lang',c);$('langs').querySelectorAll('button').forEach(x=>x.style.outline='');b.style.outline='2px solid #16794f';$('welcome').textContent=tr('welcome');$('choose').textContent=tr('choose');$('go').textContent=tr('go')};$('langs').append(b)});$('welcome').textContent=tr('welcome');$('choose').textContent=tr('choose');$('go').textContent=tr('go');let country=$('jtCountry');if(country)country.value=localStorage.getItem('jt_country')||'TH'}
