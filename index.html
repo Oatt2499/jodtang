@@ -5,14 +5,74 @@
 </style></head><body><div class="wrap">
 <header class="top"><div class="brand">จดตังค์ <small>JodTang · ทุกบาทมีที่มา ทุกยอดมีคำตอบ</small></div><button id="langBtn">🌐 ภาษา</button></header>
 <section id="language" class="panel"><div style="font-size:42px">🌱</div><h1 id="welcome">ยินดีต้อนรับสู่จดตังค์</h1><p class="muted" id="choose">เลือกภาษาที่ต้องการใช้งาน</p><div class="langs" id="langs"></div><button class="primary" id="go">ยืนยันภาษา</button></section>
-<main id="app" class="hidden"><div class="head"><div><div class="muted" id="greet">พื้นที่บันทึกการเงินส่วนตัว</div><h1 id="title">ภาพรวมการเงิน</h1><p class="muted small" id="localnote">ข้อมูลบันทึกไว้ในเบราว์เซอร์ของอุปกรณ์นี้</p></div><button id="switchLang">🌐 เปลี่ยนภาษา</button></div>
+
+<!-- JodTang cloud account layer -->
+<style>
+#auth{max-width:520px;margin:5vh auto;background:#fff;border:1px solid var(--l);border-radius:18px;padding:22px}
+#auth input{margin-bottom:8px}#auth .muted{font-size:13px}
+#authStatus{min-height:22px;color:#a33;font-size:13px}
+#auth button{margin-top:8px}
+</style>
+<section id="auth" class="hidden">
+ <h2 id="authHeading">บัญชีจดตังค์</h2>
+ <p class="muted" id="authHint">สมัครด้วย ID ผู้ใช้หรืออีเมลก็ได้</p>
+ <label>ชื่อที่ใช้เข้าสู่ระบบ (ID หรืออีเมล)</label><input id="authId" autocomplete="username" placeholder="เช่น oat123 หรือ name@email.com">
+ <label>รหัสผ่าน</label><input id="authPass" type="password" autocomplete="current-password" placeholder="อย่างน้อย 8 ตัวอักษร">
+ <label id="authConfirmLabel" class="hidden">ยืนยันรหัสผ่าน</label><input id="authConfirm" type="password" class="hidden" autocomplete="new-password" placeholder="กรอกรหัสผ่านอีกครั้ง">
+ <button class="primary" id="authSubmit">เข้าสู่ระบบ</button>
+ <button id="authToggle" style="width:100%">ยังไม่มีบัญชี? สมัครสมาชิก</button>
+ <button id="authReset" style="width:100%">ออกจากระบบ</button>
+ <p id="authStatus" role="status"></p>
+</section>
+\n<main id="app" class="hidden"><div class="head"><div><div class="muted" id="greet">พื้นที่บันทึกการเงินส่วนตัว</div><h1 id="title">ภาพรวมการเงิน</h1><p class="muted small" id="localnote">ข้อมูลบันทึกไว้ในเบราว์เซอร์ของอุปกรณ์นี้</p></div><button id="switchLang">🌐 เปลี่ยนภาษา</button></div>
 <nav><button class="navbtn active" data-tab="home" id="nHome">ภาพรวม</button><button class="navbtn" data-tab="record" id="nRecord">บันทึกรายการ</button><button class="navbtn" data-tab="reports" id="nReports">รายงาน</button></nav>
 <section id="home"><div class="grid"><div class="metric green"><span id="bLab">ยอดคงเหลือสุทธิ</span><strong id="balance">฿0.00</strong></div><div class="metric"><span id="iLab">รายรับ</span><strong id="income" style="color:#168451">฿0.00</strong></div><div class="metric"><span id="eLab">รายจ่าย</span><strong id="expense" style="color:#b45b4e">฿0.00</strong></div></div><div class="layout"><div class="card"><h3 id="recentTitle">รายการล่าสุด</h3><div id="recent" class="muted">ยังไม่มีรายการ</div></div><div class="card"><h3 id="quickTitle">เริ่มบันทึก</h3><p class="muted" id="quickText">เพิ่มรายรับหรือรายจ่ายของท่าน</p><button class="primary" id="add">＋ เพิ่มรายการ</button></div></div></section>
 <section id="record" class="card hidden"><h2 id="formTitle">เพิ่มรายการ</h2><div class="formgrid"><div><label id="typeLabel">ประเภท</label><select id="type"><option value="expense" id="optExpense">รายจ่าย</option><option value="income" id="optIncome">รายรับ</option></select></div><div><label id="amountLabel">จำนวนเงิน</label><input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00"></div><div><label id="catLabel">หมวดหมู่</label><select id="category"><option>อาหาร</option><option>เดินทาง</option><option>ที่พัก</option><option>ของใช้</option><option>สุขภาพ</option><option>เงินเดือน</option><option>งานเสริม</option><option>อื่น ๆ</option></select></div><div><label id="dateLabel">วันที่</label><input id="date" type="date"></div></div><label id="detailLabel">รายละเอียด (ไม่บังคับ)</label><input id="detail" maxlength="120" placeholder="เช่น ค่าอาหารกลางวัน"><button class="primary" style="margin-top:16px" id="save">บันทึกรายการ</button><p class="small muted" id="formMsg" role="status"></p><hr style="border:0;border-top:1px solid var(--l);margin:18px 0"><h3 id="allTitle">รายการทั้งหมด</h3><div id="allRecords"></div></section>
 <section id="reports" class="card hidden"><h2 id="reportTitle">รายงาน</h2><label id="monthLabel">เลือกเดือน</label><input type="month" id="month"><div class="grid"><div class="metric"><span id="rIncome">รายรับรวม</span><strong id="rI">฿0.00</strong></div><div class="metric"><span id="rExpense">รายจ่ายรวม</span><strong id="rE">฿0.00</strong></div><div class="metric green"><span id="rNet">คงเหลือสุทธิ</span><strong id="rN">฿0.00</strong></div></div><h3 id="categoryReport">สรุปตามหมวดหมู่</h3><div id="breakdown"></div></section>
 </main><div class="footer">© JodTang · Free version</div></div>
-<script>
-const L=[['th','🇹🇭','ภาษาไทย'],['en','🇬🇧','English'],['zh','🇨🇳','中文'],['ja','🇯🇵','日本語'],['ko','🇰🇷','한국어']];
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+
+const SB_URL='https://jfrlyzkpstgopwfefico.supabase.co';
+const SB_KEY='sb_publishable_squOtlv1YeNVIdOLrITWqQ_JJoS9Ytb';
+let sb=null,authMode='login',currentUser=null;
+const authStatus=(s)=>$('authStatus').textContent=s;
+function showAuth(){ $('language').classList.add('hidden');$('app').classList.add('hidden');$('auth').classList.remove('hidden');$('authReset').classList.toggle('hidden',!currentUser); }
+function syntheticEmail(v){return v.trim().toLowerCase().replace(/[^a-z0-9._-]/g,'')+'@id.jodtang.invalid'}
+function isEmail(v){return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v)}
+async function loadCloudRecords(){
+ const {data,error}=await sb.from('transactions').select('*').order('transaction_date',{ascending:false});
+ if(error){authStatus('โหลดรายการไม่สำเร็จ: '+error.message);return}
+ records=(data||[]).map(x=>({id:x.id,type:x.type,amount:Number(x.amount),category:x.category,date:x.transaction_date,detail:x.detail||'',slip_path:x.slip_path||null}));
+ render();
+}
+async function startAuth(){
+ if(!window.supabase){authStatus('โหลดระบบเชื่อมต่อไม่สำเร็จ กรุณารีเฟรชหน้า');return}
+ sb=window.supabase.createClient(SB_URL,SB_KEY);
+ const {data:{session}}=await sb.auth.getSession();
+ if(session){currentUser=session.user; $('auth').classList.add('hidden');$('app').classList.remove('hidden');await loadCloudRecords();return}
+ showAuth();
+}
+$('authToggle').onclick=()=>{authMode=authMode==='login'?'signup':'login';$('authHeading').textContent=authMode==='login'?'เข้าสู่ระบบ':'สมัครสมาชิก';$('authSubmit').textContent=authMode==='login'?'เข้าสู่ระบบ':'สร้างบัญชี';$('authConfirm').classList.toggle('hidden',authMode!=='signup');$('authConfirmLabel').classList.toggle('hidden',authMode!=='signup');$('authToggle').textContent=authMode==='login'?'ยังไม่มีบัญชี? สมัครสมาชิก':'มีบัญชีแล้ว? เข้าสู่ระบบ';$('authReset').classList.add('hidden');authStatus('');};
+$('authSubmit').onclick=async()=>{
+ const id=$('authId').value.trim(),pass=$('authPass').value;
+ if(!id||pass.length<8){authStatus('กรอก ID/อีเมล และรหัสผ่านอย่างน้อย 8 ตัวอักษร');return}
+ if(authMode==='signup'&&pass!==$('authConfirm').value){authStatus('รหัสผ่านทั้งสองช่องไม่ตรงกัน');return}
+ const email=isEmail(id)?id.toLowerCase():syntheticEmail(id);
+ $('authSubmit').disabled=true;authStatus('กำลังดำเนินการ...');
+ try{
+  if(authMode==='signup'){
+   const {data,error}=await sb.auth.signUp({email,password:pass,options:{data:{login_id:isEmail(id)?null:id.toLowerCase()}}});
+   if(error)throw error;
+   if(!data.session){authStatus('สมัครแล้ว กรุณาตรวจอีเมลเพื่อยืนยันบัญชี หรือปิด Email Confirm ใน Supabase เพื่อใช้ ID อย่างเดียว');return}
+   currentUser=data.user;
+  }else{
+   const {data,error}=await sb.auth.signInWithPassword({email,password:pass});if(error)throw error;currentUser=data.user;
+  }
+  $('auth').classList.add('hidden');$('app').classList.remove('hidden');await loadCloudRecords();
+ }catch(e){authStatus(e.message||'เกิดข้อผิดพลาด')}finally{$('authSubmit').disabled=false}
+};
+$('authReset').onclick=async()=>{await sb.auth.signOut();currentUser=null;records=[];showAuth();authStatus('ออกจากระบบแล้ว')};
+\nconst L=[['th','🇹🇭','ภาษาไทย'],['en','🇬🇧','English'],['zh','🇨🇳','中文'],['ja','🇯🇵','日本語'],['ko','🇰🇷','한국어']];
 const T={
 th:{welcome:'ยินดีต้อนรับสู่จดตังค์',choose:'เลือกภาษาที่ต้องการใช้งาน',go:'ยืนยันภาษา',greet:'พื้นที่บันทึกการเงินส่วนตัว',title:'ภาพรวมการเงิน',note:'ข้อมูลบันทึกไว้ในเบราว์เซอร์ของอุปกรณ์นี้',home:'ภาพรวม',record:'บันทึกรายการ',reports:'รายงาน',bal:'ยอดคงเหลือสุทธิ',inc:'รายรับ',exp:'รายจ่าย',recent:'รายการล่าสุด',empty:'ยังไม่มีรายการ',quick:'เริ่มบันทึก',quickText:'เพิ่มรายรับหรือรายจ่ายของท่าน',add:'＋ เพิ่มรายการ',form:'เพิ่มรายการ',type:'ประเภท',expense:'รายจ่าย',income:'รายรับ',amount:'จำนวนเงิน',cat:'หมวดหมู่',date:'วันที่',detail:'รายละเอียด (ไม่บังคับ)',save:'บันทึกรายการ',all:'รายการทั้งหมด',report:'รายงาน',month:'เลือกเดือน',rinc:'รายรับรวม',rexp:'รายจ่ายรวม',net:'คงเหลือสุทธิ',break:'สรุปตามหมวดหมู่',language:'เปลี่ยนภาษา',saved:'บันทึกแล้ว',bad:'กรุณากรอกจำนวนเงินให้ถูกต้อง',del:'ลบ',confirm:'ต้องการลบรายการนี้หรือไม่?',currency:'฿'},
 en:{welcome:'Welcome to JodTang',choose:'Choose your language',go:'Continue',greet:'Your personal finance space',title:'Your finances',note:'Records are saved in this browser on this device',home:'Overview',record:'Transactions',reports:'Reports',bal:'Net balance',inc:'Income',exp:'Expenses',recent:'Recent records',empty:'No records yet',quick:'Get started',quickText:'Add your income or expenses',add:'＋ Add record',form:'Add record',type:'Type',expense:'Expense',income:'Income',amount:'Amount',cat:'Category',date:'Date',detail:'Description (optional)',save:'Save record',all:'All records',report:'Reports',month:'Choose month',rinc:'Total income',rexp:'Total expenses',net:'Net balance',break:'By category',language:'Change language',saved:'Saved',bad:'Enter a valid amount',del:'Delete',confirm:'Delete this record?',currency:'฿'},
@@ -22,13 +82,13 @@ ko:{welcome:'JodTang에 오신 것을 환영합니다',choose:'언어를 선택�
 };
 const $=id=>document.getElementById(id);let lang=localStorage.getItem('jt_lang')||'th',records=[];try{records=JSON.parse(localStorage.getItem('jt_records')||'[]');if(!Array.isArray(records))records=[]}catch(e){records=[]}
 function tr(k){return T[lang][k]||T.th[k]||k}function money(n){return new Intl.NumberFormat(lang==='th'?'th-TH':lang==='zh'?'zh-CN':lang==='ja'?'ja-JP':lang==='ko'?'ko-KR':'en-US',{style:'currency',currency:'THB'}).format(n)}
-function persist(){localStorage.setItem('jt_records',JSON.stringify(records));render()}
+async function persist(){render()}
 function chooseLang(){ $('language').classList.remove('hidden');$('app').classList.add('hidden');$('langs').innerHTML='';L.forEach(([c,f,n])=>{let b=document.createElement('button');b.textContent=f+' '+n;b.style.outline=c===lang?'2px solid #16794f':'';b.onclick=()=>{lang=c;localStorage.setItem('jt_lang',c);chooseLang()};$('langs').append(b)});$('welcome').textContent=tr('welcome');$('choose').textContent=tr('choose');$('go').textContent=tr('go')}
 function setText(id,k){$(id).textContent=tr(k)}
 function showTab(tab){['home','record','reports'].forEach(x=>$(x).classList.toggle('hidden',x!==tab));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='record')renderList();if(tab==='reports')renderReport()}
 function render(){['greet:greet','title:title','localnote:note','nHome:home','nRecord:record','nReports:reports','bLab:bal','iLab:inc','eLab:exp','recentTitle:recent','quickTitle:quick','quickText:quickText','add:add','formTitle:form','typeLabel:type','amountLabel:amount','catLabel:cat','dateLabel:date','detailLabel:detail','save:save','allTitle:all','reportTitle:report','monthLabel:month','rIncome:rinc','rExpense:rexp','rNet:net','categoryReport:break','langBtn:language','switchLang:language'].forEach(s=>{let [id,k]=s.split(':');setText(id,k)});$('optExpense').textContent=tr('expense');$('optIncome').textContent=tr('income');let inc=records.filter(x=>x.type==='income').reduce((a,x)=>a+x.amount,0),exp=records.filter(x=>x.type==='expense').reduce((a,x)=>a+x.amount,0);$('balance').textContent=money(inc-exp);$('income').textContent=money(inc);$('expense').textContent=money(exp);$('recent').innerHTML='';let recent=[...records].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);if(!recent.length)$('recent').textContent=tr('empty');recent.forEach(x=>$('recent').append(makeRow(x)));renderList();renderReport()}
-function makeRow(x){let d=document.createElement('div');d.className='rowitem';let left=document.createElement('div');let name=document.createElement('b');name.textContent=x.detail||x.category;let meta=document.createElement('div');meta.className='small muted';meta.textContent=x.date+' · '+x.category;left.append(name,meta);let right=document.createElement('div');right.style.textAlign='right';let val=document.createElement('b');val.style.color=x.type==='income'?'#168451':'#b45b4e';val.textContent=(x.type==='income'?'+':'−')+money(x.amount);let del=document.createElement('button');del.className='del small';del.textContent=tr('del');del.onclick=()=>{if(confirm(tr('confirm'))){records=records.filter(r=>r.id!==x.id);persist()}};right.append(val,document.createElement('br'),del);d.append(left,right);return d}
+function makeRow(x){let d=document.createElement('div');d.className='rowitem';let left=document.createElement('div');let name=document.createElement('b');name.textContent=x.detail||x.category;let meta=document.createElement('div');meta.className='small muted';meta.textContent=x.date+' · '+x.category;left.append(name,meta);let right=document.createElement('div');right.style.textAlign='right';let val=document.createElement('b');val.style.color=x.type==='income'?'#168451':'#b45b4e';val.textContent=(x.type==='income'?'+':'−')+money(x.amount);let del=document.createElement('button');del.className='del small';del.textContent=tr('del');del.onclick=async()=>{if(confirm(tr('confirm'))){const {error}=await sb.from('transactions').delete().eq('id',x.id);if(error){alert(error.message);return}records=records.filter(r=>r.id!==x.id);render()}};right.append(val,document.createElement('br'),del);d.append(left,right);return d}
 function renderList(){$('allRecords').innerHTML='';[...records].sort((a,b)=>b.date.localeCompare(a.date)).forEach(x=>$('allRecords').append(makeRow(x)));if(!records.length)$('allRecords').textContent=tr('empty')}
 function renderReport(){let m=$('month').value||new Date().toISOString().slice(0,7);let list=records.filter(x=>x.date.startsWith(m)),i=list.filter(x=>x.type==='income').reduce((a,x)=>a+x.amount,0),e=list.filter(x=>x.type==='expense').reduce((a,x)=>a+x.amount,0);$('rI').textContent=money(i);$('rE').textContent=money(e);$('rN').textContent=money(i-e);let cats={};list.filter(x=>x.type==='expense').forEach(x=>cats[x.category]=(cats[x.category]||0)+x.amount);$('breakdown').innerHTML='';Object.entries(cats).sort((a,b)=>b[1]-a[1]).forEach(([k,v])=>{let p=document.createElement('div');p.className='rowitem';p.textContent=k+' — '+money(v);$('breakdown').append(p)});if(!Object.keys(cats).length)$('breakdown').textContent=tr('empty')}
-$('go').onclick=()=>{$('language').classList.add('hidden');$('app').classList.remove('hidden');$('month').value=new Date().toISOString().slice(0,7);render()};$('langBtn').onclick=chooseLang;$('switchLang').onclick=chooseLang;$('add').onclick=()=>showTab('record');document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));$('month').onchange=renderReport;$('save').onclick=()=>{let amount=Number($('amount').value);if(!Number.isFinite(amount)||amount<=0){$('formMsg').textContent=tr('bad');return}records.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2),type:$('type').value,amount,category:$('category').value,date:$('date').value||new Date().toISOString().slice(0,10),detail:$('detail').value.trim()});$('amount').value='';$('detail').value='';$('formMsg').textContent=tr('saved');persist()};$('date').value=new Date().toISOString().slice(0,10);$('month').value=new Date().toISOString().slice(0,7);chooseLang();if(localStorage.getItem('jt_lang')){$('language').classList.add('hidden');$('app').classList.remove('hidden');render()}
+$('go').onclick=()=>{$('language').classList.add('hidden');$('app').classList.remove('hidden');$('month').value=new Date().toISOString().slice(0,7);render()};$('langBtn').onclick=chooseLang;$('switchLang').onclick=chooseLang;$('add').onclick=()=>showTab('record');document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));$('month').onchange=renderReport;$('save').onclick=async()=>{let amount=Number($('amount').value);if(!Number.isFinite(amount)||amount<=0){$('formMsg').textContent=tr('bad');return}const row={user_id:currentUser.id,type:$('type').value,amount,category:$('category').value,transaction_date:$('date').value||new Date().toISOString().slice(0,10),detail:$('detail').value.trim()};const {data,error}=await sb.from('transactions').insert(row).select().single();if(error){$('formMsg').textContent=error.message;return}records.unshift({id:data.id,type:data.type,amount:Number(data.amount),category:data.category,date:data.transaction_date,detail:data.detail||''});$('amount').value='';$('detail').value='';$('formMsg').textContent=tr('saved');render()};$('date').value=new Date().toISOString().slice(0,10);$('month').value=new Date().toISOString().slice(0,7);chooseLang();if(localStorage.getItem('jt_lang')){$('language').classList.add('hidden')} startAuth();
 </script></body></html>
