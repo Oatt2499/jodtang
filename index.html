@@ -39,7 +39,7 @@ let sb=null,authMode='login',currentUser=null;
 const authStatus=(s)=>$('authStatus').textContent=s;
 function showAuth(){ $('language').classList.add('hidden');$('app').classList.add('hidden');$('auth').classList.remove('hidden');$('authReset').classList.toggle('hidden',!currentUser); }
 function syntheticEmail(v){return v.trim().toLowerCase().replace(/[^a-z0-9._-]/g,'')+'@id.jodtang.invalid'}
-function isEmail(v){return /^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(v)}
+function isEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}
 async function loadCloudRecords(){
  const {data,error}=await sb.from('transactions').select('*').order('transaction_date',{ascending:false});
  if(error){authStatus('โหลดรายการไม่สำเร็จ: '+error.message);return}
@@ -47,7 +47,7 @@ async function loadCloudRecords(){
  render();
 }
 async function startAuth(){
- if(!window.supabase){authStatus('โหลดระบบเชื่อมต่อไม่สำเร็จ กรุณารีเฟรชหน้า');return}
+ if(!window.supabase){showAuth();authStatus('โหลดระบบเชื่อมต่อไม่สำเร็จ กรุณาตรวจอินเทอร์เน็ตแล้วรีเฟรชหน้า');return}
  sb=window.supabase.createClient(SB_URL,SB_KEY);
  const {data:{session}}=await sb.auth.getSession();
  if(session){currentUser=session.user; $('auth').classList.add('hidden');$('language').classList.add('hidden');$('app').classList.remove('hidden');await loadCloudRecords();return}
