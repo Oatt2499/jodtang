@@ -112,6 +112,43 @@ nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:7
 #switchLang,#wallpaperBtn{flex:1;min-width:0;padding:12px 9px;border-radius:24px;background:rgba(247,255,255,.94);border:2px solid #fff;font-size:13px;white-space:normal;box-shadow:0 4px 12px rgba(9,70,113,.12)}
 #langBtn{display:none!important}
 @media(max-width:420px){.top{margin:2px 1px 10px}.brand{font-size:29px}.brand small{font-size:10px}.topAccount{padding:10px 11px;max-width:46%}.heroWord{font-size:58px}.heroActions{gap:8px}.financeHeading{gap:8px}}
+
+/* Dashboard lower section — match the supplied JodTang reference */
+#home nav,nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:7px;margin:13px 0 20px;border-radius:28px;background:rgba(250,255,255,.96);border:2px solid rgba(255,255,255,.98);box-shadow:0 7px 18px rgba(16,82,125,.16)}
+.navbtn{position:relative;min-width:0;min-height:94px;padding:9px 2px 8px;border:0;border-radius:21px;background:transparent;color:#07583f;font-size:clamp(12px,3.2vw,16px);font-weight:950;line-height:1.2;white-space:normal;box-shadow:none}
+.navbtn:before{display:block;font-size:clamp(25px,7vw,34px);line-height:1.2;margin:0 auto 6px;filter:drop-shadow(0 2px 1px rgba(255,255,255,.85))}
+#nHome:before{content:"⌂"}#nIncome:before{content:"🪙"}#nExpense:before{content:"👛"}#nReports:before{content:"📊"}
+.navbtn:not(:last-child):after{content:"";position:absolute;right:-3px;top:18px;height:58px;width:1px;background:rgba(22,105,91,.22)}
+.navbtn.active{color:#fff;background:linear-gradient(145deg,#2bd276,#078b55);border:2px solid #c9ffe1;box-shadow:0 4px 0 #087044,0 0 16px rgba(51,232,133,.35)}
+.grid{display:grid;grid-template-columns:1fr;gap:13px;margin:0 0 17px}
+.metric{position:relative;isolation:isolate;min-height:137px;padding:22px 145px 20px 27px;border-radius:31px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;border:2px solid rgba(255,255,255,.98);box-shadow:0 8px 20px rgba(10,67,111,.15),inset 0 2px 0 rgba(255,255,255,.95)}
+.metric:after{content:"✦";right:22px;top:13px;font-size:24px;color:#9fe4d0;z-index:-1}
+.metric span{font-size:clamp(16px,4vw,21px);font-weight:1000;color:#07583f;line-height:1.25}
+.metric strong{font-size:clamp(29px,7.5vw,42px);font-weight:1000;line-height:1.15;letter-spacing:-.6px;margin-top:7px;color:#08784d!important;white-space:nowrap}
+.metric:nth-child(1){background:linear-gradient(110deg,rgba(226,255,245,.98),rgba(224,247,255,.96))}
+.metric:nth-child(2){background:linear-gradient(110deg,rgba(239,255,248,.98),rgba(216,255,236,.96))}
+.metric:nth-child(3){background:linear-gradient(110deg,rgba(255,246,251,.98),rgba(255,224,239,.97))}
+.metric:nth-child(3) strong{color:#e93d80!important}
+.metric:nth-child(1):before,.metric:nth-child(2):before,.metric:nth-child(3):before{position:absolute;right:20px;bottom:13px;z-index:0;display:grid;place-items:center;width:112px;height:100px;font-size:62px;border-radius:48% 52% 40% 60%;filter:drop-shadow(0 5px 3px rgba(15,80,90,.12))}
+.metric:nth-child(1):before{content:"💼";background:radial-gradient(ellipse,rgba(90,222,177,.28),transparent 70%)}
+.metric:nth-child(2):before{content:"💰";background:radial-gradient(ellipse,rgba(75,220,157,.28),transparent 70%)}
+.metric:nth-child(3):before{content:"👛";background:radial-gradient(ellipse,rgba(255,116,174,.25),transparent 70%)}
+#home .layout{display:grid;grid-template-columns:1fr;gap:13px}
+#home .card{border-radius:29px;padding:23px;background:rgba(250,255,255,.96);border:2px solid white;box-shadow:0 8px 22px rgba(10,67,111,.14)}
+#home .card h3{font-size:clamp(21px,5vw,26px);margin:0 0 13px;color:#07583f}
+#recent{font-size:15px}
+#recent .rowitem{padding:16px 0;border-bottom:1px dashed rgba(28,132,96,.2)}
+#recent .rowitem:last-child{border-bottom:0}
+#quickTitle{margin-bottom:7px!important}
+@media(max-width:420px){
+ nav{gap:3px;padding:6px;margin:12px 0 17px}
+ .navbtn{min-height:88px;font-size:12px;padding:8px 1px}
+ .navbtn:before{font-size:27px}
+ .navbtn:not(:last-child):after{top:17px;height:54px}
+ .metric{min-height:126px;padding:19px 112px 18px 22px;border-radius:28px}
+ .metric strong{font-size:clamp(27px,7.4vw,36px)}
+ .metric:nth-child(1):before,.metric:nth-child(2):before,.metric:nth-child(3):before{right:8px;bottom:10px;width:96px;height:90px;font-size:55px}
+}
 </style></head><body><div class="wrap">
 <header class="top"><div class="brand">JodTang <small>จัดการการเงิน · ทุกบาทมีที่มา ทุกยอดมีคำตอบ</small></div><button id="accountAction" class="topAccount">🔒 เข้าสู่ระบบ</button><button id="langBtn" class="hidden">🌐 ภาษา</button></header>
 <section id="language" class="panel"><div aria-label="สัญลักษณ์กระเป๋าเงินจดรายรับรายจ่าย" style="width:76px;height:76px;margin:0 auto 10px;border-radius:25px;background:linear-gradient(145deg,#e5fff2,#e8f5ff);display:grid;place-items:center;box-shadow:0 7px 0 rgba(22,132,91,.10)">
