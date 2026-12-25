@@ -4,7 +4,18 @@
 :root{--g:#16794f;--m:#eaf8f1;--d:#123b2b;--l:#dcebe3;--mut:#6c8277}*{box-sizing:border-box}body{margin:0;background:#f5faf7;color:var(--d);font-family:system-ui,-apple-system,"Noto Sans Thai",sans-serif}.wrap{max-width:980px;margin:auto;padding:16px}.top,.head,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-size:25px;font-weight:850;color:var(--g)}.brand small{display:block;font-size:11px;color:var(--mut);font-weight:500}.panel,.card,.metric{background:white;border:1px solid var(--l);border-radius:18px;padding:18px}.panel{max-width:600px;margin:7vh auto;text-align:center;padding:28px}.hidden{display:none!important}.muted{color:var(--mut)}button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:11px 15px;background:var(--m);color:var(--g);font-weight:700}.primary{background:var(--g);color:white;width:100%}input,select{font:inherit;width:100%;padding:12px;border:1px solid var(--l);border-radius:11px;background:white;color:var(--d)}label{display:block;font-size:14px;margin:12px 0 6px}.langs,.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.grid{grid-template-columns:repeat(3,1fr);margin:16px 0}.metric strong{display:block;font-size:23px;margin-top:7px}.green{background:var(--m)}nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.navbtn{background:white;border:1px solid var(--l);color:var(--d)}.navbtn.active{background:var(--d);color:white}.layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rowitem{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--l)}.rowitem:last-child{border:0}.del{background:#fff0ef;color:#a33;padding:7px 10px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.small{font-size:12px}.footer{text-align:center;color:var(--mut);font-size:12px;margin:22px 0}@media(max-width:620px){.grid{grid-template-columns:1fr}.layout,.formgrid{grid-template-columns:1fr}.wrap{padding:12px}.panel{margin:3vh auto}}
 </style></head><body><div class="wrap">
 <header class="top"><div class="brand">จดตังค์ <small>JodTang · ทุกบาทมีที่มา ทุกยอดมีคำตอบ</small></div><button id="langBtn">🌐 ภาษา</button></header>
-<section id="language" class="panel"><div style="font-size:42px">🌱</div><h1 id="welcome">ยินดีต้อนรับสู่จดตังค์</h1><p class="muted" id="choose">เลือกภาษาที่ต้องการใช้งาน</p><div class="langs" id="langs"></div><button class="primary" id="go">ยืนยันภาษา</button></section>
+<section id="language" class="panel"><div style="font-size:42px">🌱</div><h1 id="welcome">ยินดีต้อนรับสู่จดตังค์</h1><p class="muted" id="choose">เลือกภาษาที่ต้องการใช้งาน</p><div class="langs" id="langs">
+<button type="button" onclick="localStorage.setItem('jt_lang','th');location.reload()">🇹🇭 ภาษาไทย</button>
+<button type="button" onclick="localStorage.setItem('jt_lang','en');location.reload()">🇬🇧 English</button>
+<button type="button" onclick="localStorage.setItem('jt_lang','zh');location.reload()">🇨🇳 中文</button>
+<button type="button" onclick="localStorage.setItem('jt_lang','ja');location.reload()">🇯🇵 日本語</button>
+<button type="button" onclick="localStorage.setItem('jt_lang','ko');location.reload()">🇰🇷 한국어</button>
+</div>
+<label for="jtCountry">ประเทศ / Country</label>
+<select id="jtCountry" onchange="localStorage.setItem('jt_country',this.value)">
+<option value="TH">ประเทศไทย (Thailand)</option><option value="SG">Singapore</option><option value="US">United States</option><option value="JP">Japan</option><option value="CN">China</option><option value="KR">South Korea</option>
+</select>
+<button class="primary" id="go">ยืนยันภาษา</button></section>
 
 <!-- JodTang cloud account layer -->
 <style>
