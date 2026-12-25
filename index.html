@@ -93,8 +93,27 @@ nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:7
 #home .card h3{font-size:21px}
 @media(max-width:420px){.wrap{padding:10px}.top{gap:8px}.brand{font-size:25px}#langBtn{padding:11px 12px}.navbtn{font-size:11px;padding:10px 1px}.navbtn:before{font-size:21px}.metric{min-height:104px}}
 
+
+/* Reference-inspired hero header */
+.top{position:relative;z-index:2;align-items:flex-start;gap:10px;margin:4px 4px 12px;flex-wrap:nowrap}
+.brand{font-family:Georgia,"Trebuchet MS",serif;font-style:italic;font-size:clamp(28px,7vw,42px);font-weight:1000;letter-spacing:-1.2px;line-height:1;color:#07583f;text-shadow:2px 2px 0 #fff,4px 5px 0 rgba(255,255,255,.72)}
+.brand:before{content:"👛";font-style:normal;font-size:.88em;margin-right:7px;vertical-align:middle}
+.brand small{font-family:inherit;font-style:normal;letter-spacing:0;font-size:11px;line-height:1.35;margin-top:5px}
+.topAccount{flex:0 0 auto;max-width:48%;border-radius:24px;padding:11px 13px;background:rgba(247,255,255,.94);border:2px solid rgba(255,255,255,.98);font-size:clamp(11px,3vw,14px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 12px rgba(9,70,113,.14)}
+.head{display:block;margin:12px 4px 16px;padding:2px 0 0}
+.heroCopy{max-width:100%;padding:0 3px}
+.heroWord{font-size:clamp(48px,13vw,76px);line-height:1.04;font-weight:1000;letter-spacing:-2px;color:#07583f;text-shadow:3px 3px 0 #fff,5px 7px 0 rgba(255,255,255,.55);margin:2px 0 2px}
+#greet{font-size:14px;font-weight:950;color:#07583f;text-shadow:0 2px 4px white;margin-bottom:22px}
+.financeHeading{display:flex;align-items:center;gap:12px;margin:0 0 4px}
+.financeIcon{font-size:clamp(38px,10vw,56px);filter:drop-shadow(0 3px 2px rgba(255,255,255,.9))}
+#title{font-size:clamp(23px,6vw,32px);line-height:1.12;margin:0 0 3px;color:#07583f;text-shadow:2px 2px 0 white,0 4px 10px rgba(255,255,255,.85)}
+#localnote{font-size:11px;line-height:1.35;color:#174d45;text-shadow:0 1px 4px white;margin:0}
+.heroActions{display:flex;gap:10px;margin:14px 2px 14px}
+#switchLang,#wallpaperBtn{flex:1;min-width:0;padding:12px 9px;border-radius:24px;background:rgba(247,255,255,.94);border:2px solid #fff;font-size:13px;white-space:normal;box-shadow:0 4px 12px rgba(9,70,113,.12)}
+#langBtn{display:none!important}
+@media(max-width:420px){.top{margin:2px 1px 10px}.brand{font-size:29px}.brand small{font-size:10px}.topAccount{padding:10px 11px;max-width:46%}.heroWord{font-size:58px}.heroActions{gap:8px}.financeHeading{gap:8px}}
 </style></head><body><div class="wrap">
-<header class="top"><div class="brand">จดตังค์ <small>JodTang · ทุกบาทมีที่มา ทุกยอดมีคำตอบ</small></div><button id="langBtn">🌐 ภาษา</button></header>
+<header class="top"><div class="brand">JodTang <small>จัดการการเงิน · ทุกบาทมีที่มา ทุกยอดมีคำตอบ</small></div><button id="accountAction" class="topAccount">🔒 เข้าสู่ระบบ</button><button id="langBtn" class="hidden">🌐 ภาษา</button></header>
 <section id="language" class="panel"><div aria-label="สัญลักษณ์กระเป๋าเงินจดรายรับรายจ่าย" style="width:76px;height:76px;margin:0 auto 10px;border-radius:25px;background:linear-gradient(145deg,#e5fff2,#e8f5ff);display:grid;place-items:center;box-shadow:0 7px 0 rgba(22,132,91,.10)">
 <svg width="49" height="49" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
 <rect x="7" y="16" width="50" height="38" rx="10" fill="#16845B"/>
@@ -136,7 +155,7 @@ nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:7
  <p id="authStatus" role="status"></p>
 </section>
 
-<main id="app" class="hidden"><div class="head"><div><div class="muted" id="greet">พื้นที่บันทึกการเงินส่วนตัว</div><h1 id="title">ภาพรวมการเงิน</h1><p class="muted small" id="localnote">ข้อมูลบันทึกไว้ในเบราว์เซอร์ของอุปกรณ์นี้</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="switchLang">🌐 เปลี่ยนภาษา</button><button id="wallpaperBtn" type="button">🖼️ เปลี่ยนภาพพื้นหลัง</button><input id="wallpaperFile" type="file" accept="image/*" hidden><button id="accountAction">👤 บัญชี / เข้าสู่ระบบ</button></div></div>
+<main id="app" class="hidden"><div class="head"><div class="heroCopy"><div class="heroWord">จดตังค์</div><div class="muted" id="greet">ทุกบาทมีที่มา ทุกยอดมีคำตอบ</div><div class="financeHeading"><span class="financeIcon">📊</span><div><h1 id="title">ภาพรวมการเงิน</h1><p class="muted small" id="localnote">ข้อมูลบันทึกบนบัญชีของท่าน และเปิดดูได้เมื่อเข้าสู่ระบบ</p></div></div></div><div class="heroActions"><button id="switchLang">🌐 เปลี่ยนภาษา</button><button id="wallpaperBtn" type="button">🖼️ เปลี่ยนภาพพื้นหลัง</button><input id="wallpaperFile" type="file" accept="image/*" hidden></div></div>
 <nav><button class="navbtn active" data-tab="home" id="nHome">ภาพรวม</button><button class="navbtn" data-tab="income" id="nIncome">＋ รายรับ</button><button class="navbtn" data-tab="expense" id="nExpense">－ รายจ่าย</button><button class="navbtn" data-tab="reports" id="nReports">รายงาน</button></nav>
 <section id="home"><div class="grid"><div class="metric green"><span id="bLab">ยอดคงเหลือสุทธิ</span><strong id="balance">฿0.00</strong></div><div class="metric"><span id="iLab">รายรับ</span><strong id="income" style="color:#168451">฿0.00</strong></div><div class="metric"><span id="eLab">รายจ่าย</span><strong id="expense" style="color:#b45b4e">฿0.00</strong></div></div><div class="layout"><div class="card"><h3 id="recentTitle">รายการล่าสุด</h3><div id="recent" class="muted">ยังไม่มีรายการ</div></div><div class="card"><h3 id="quickTitle">เริ่มบันทึก</h3><p class="muted" id="quickText">เพิ่มรายรับหรือรายจ่ายของท่าน</p><button class="primary" id="add">＋ เพิ่มรายการ</button></div></div></section>
 <section id="record" class="card hidden"><h2 id="formTitle">เพิ่มรายการ</h2><div class="formgrid"><div style="display:none"><label id="typeLabel">ประเภท</label><select id="type"><option value="expense" id="optExpense">รายจ่าย</option><option value="income" id="optIncome">รายรับ</option></select></div><div><label id="amountLabel">จำนวนเงิน</label><input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00"></div><div><label id="catLabel">หมวดหมู่</label><select id="category"><option>อาหาร</option><option>เดินทาง</option><option>ที่พัก</option><option>ของใช้</option><option>สุขภาพ</option><option>เงินเดือน</option><option>งานเสริม</option><option>อื่น ๆ</option></select></div><div><label id="dateLabel">วันที่</label><input id="date" type="date"></div></div><label id="detailLabel">รายละเอียด (ไม่บังคับ)</label><input id="detail" maxlength="120" placeholder="เช่น ค่าอาหารกลางวัน"><label>แนบสลิปธนาคาร (ไม่บังคับ)</label><input id="slipFile" type="file" accept="image/*"><button class="primary" style="margin-top:16px" id="save">บันทึกรายการ</button><p class="small muted" id="formMsg" role="status"></p><hr style="border:0;border-top:1px solid var(--l);margin:18px 0"><h3 id="allTitle">รายการทั้งหมด</h3><div id="allRecords"></div></section>
