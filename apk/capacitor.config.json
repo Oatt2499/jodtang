@@ -1,0 +1,8 @@
+{
+  "appId": "com.jodtang.app",
+  "appName": "JodTang",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
